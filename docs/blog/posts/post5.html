@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AxelBase – RSA Visualizer</title>
+    <link rel="icon" href="../../AxelLab-Logo.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="../../_app/immutable/entry/start.dim94g1K.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CTzewznR.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/K0OB9szY.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CIVOi_IL.js" rel="modulepreload">
+		<link href="../../_app/immutable/entry/app.CYrKtT-5.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/nCG1HF9E.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DyQK5FyD.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/qOnfFD3l.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/0.Bi0VX4Bo.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/B6RfoIzm.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/gH6hsIzK.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BHoF7HSo.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CG4HwGVZ.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/8.B30YklKW.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/jc0f0pW9.js" rel="modulepreload">
+		<!--1li990r--><meta name="description" content="See how RSA decryption uses the private exponent to reverse encryption exactly, demonstrating why the modular inverse is the key to recovering the original plaintext."/> <meta property="og:title" content="Decryption Magic: Recovering the Original Message | RSA Key Visualizer Blog"/> <meta property="og:description" content="See how RSA decryption uses the private exponent to reverse encryption exactly, demonstrating why the modular inverse is the key to recovering the original plaintext."/> <meta property="og:url" content="../../blog/posts/post5"/> <meta property="og:type" content="article"/> <meta name="twitter:card" content="summary_large_image"/><!----><title>Decryption Magic: Recovering the Original Message | RSA Key Visualizer Blog</title>
+		<link href="../../_app/immutable/assets/0.CfK0vd8-.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/8.Di4kfUbP.css" rel="stylesheet">
+  </head>
+  <body data-bs-theme="light">
+    <div style="display: contents"><!--[--><!--[--><!----><header class="fixed-top p-3 w-100" style="z-index: 1050;"><nav class="container glass rounded-pill px-4 py-2 d-flex justify-content-between align-items-center"><div class="d-flex align-items-center gap-2 gap-md-3"><a href="../../" class="d-flex align-items-center gap-2 logo-group text-decoration-none svelte-12qhfyh"><img src="../../AxelLab-Logo.ico" alt="Logo" class="nav-logo svelte-12qhfyh"/> <span class="fw-bold fs-5 brand-text svelte-12qhfyh">AxelBase</span></a> <div class="position-relative"><button class="bmac-button d-flex align-items-center gap-2 text-white border-0 px-3 py-2 rounded-pill shadow-sm svelte-12qhfyh" aria-label="Support options"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2,21V19H20V21H2M20,8V5H4V8H20M20,10H4V13C4,14.38 4.5,15.63 5.31,16.58L11.64,19H12.36L18.69,16.58C19.5,15.63 20,14.38 20,13V10M16,2H8V4H16V2Z"></path></svg> <span class="d-none d-sm-inline fw-semibold">Buy me a Coffee</span> <span class="d-sm-none fw-semibold">Coffee</span></button> <!--[!--><!--]--></div> <button class="theme-toggle svelte-12qhfyh" aria-label="Toggle Theme"><i class="bi bi-moon-stars-fill"></i></button></div> <ul class="nav d-none d-lg-flex align-items-center gap-2 m-0"><li><a class="nav-link-bubbly svelte-12qhfyh" href="../../">Home</a></li> <li><a class="nav-link-bubbly svelte-12qhfyh" href="../../#about">About</a></li> <li><a class="nav-link-bubbly svelte-12qhfyh" href="../../#how-to">How to use</a></li> <li><a class="nav-link-bubbly svelte-12qhfyh" href="../../#faq">FAQ</a></li> <li><a class="btn btn-primary ms-2 rounded-pill px-4" href="../../blog">Blog</a></li></ul> <button aria-label="menu" class="d-lg-none border-0 bg-transparent text-primary fs-2"><i class="bi bi-list"></i></button></nav></header> <main class="pt-5 mt-4"><!--[--><!----><div class="container fade-in post-layout svelte-1li990r"><div class="breadcrumbs svelte-1li990r"><a href="../../blog" class="svelte-1li990r">Blog</a> <span class="svelte-1li990r">/</span> <p class="svelte-1li990r">Decryption Magic: Recovering the Original Message</p></div> <article class="prose svelte-1li990r"><h1 class="svelte-1li990r">Decryption Magic: Recovering the Original Message</h1> <p class="post-meta svelte-1li990r">Published: February 18, 2026</p> <p class="svelte-1li990r">Decryption is the counterpart to encryption in RSA. It takes the ciphertext produced by the public key and applies the private key to restore the exact original message. The operation mirrors encryption but uses the secret exponent d instead of e. The visualizer makes this symmetry obvious by showing identical modular exponentiation with different exponents.</p> <h2 class="svelte-1li990r">The Decryption Formula</h2> <p class="svelte-1li990r">Given ciphertext c, compute m equals c raised to d modulo n. Because d is the modular inverse of e with respect to phi of n, the mathematics guarantees that this returns the starting message. In the tool, you input c along with n and d from your key pair, and the result appears instantly with a clear step display.</p> <h2 class="svelte-1li990r">Why the Inverse Works</h2> <p class="svelte-1li990r">Euler's theorem ensures that when e and d are inverses modulo phi, raising to e and then to d is equivalent to raising to one modulo n. For any message m coprime to n, m to the power one modulo n equals m. Even when m shares factors with n, the Chinese Remainder Theorem extends the proof to cover all cases. Small examples let you verify this property manually if desired.</p> <h2 class="svelte-1li990r">Round-Trip Verification</h2> <p class="svelte-1li990r">Encrypt a message, copy the resulting ciphertext, then decrypt it using the private key. The visualizer should return exactly the same number you started with. This simple test proves correctness and builds trust in the algorithm. Try it with different messages and observe that the recovery is perfect every time.</p> <h2 class="svelte-1li990r">Security Implications of Decryption</h2> <p class="svelte-1li990r">Only the holder of d can perform this reversal efficiently. Everyone else faces the same difficulty as breaking the one-way function. The tool emphasizes this by letting you attempt decryption with incorrect d values, producing garbage that demonstrates why the private exponent must remain secret.</p> <h2 class="svelte-1li990r">Educational Power of Seeing Both Sides</h2> <p class="svelte-1li990r">Watching encryption and decryption side by side reveals RSA's elegance. The same modular exponentiation function serves both purposes, differing only in the exponent used. This symmetry is a beautiful aspect of the mathematics and becomes intuitive through repeated small-scale practice.</p> <p class="italic-note svelte-1li990r">Continue with the next article on common input mistakes and how the visualizer helps avoid them.</p></article></div><!----><!--]--></main> <footer class="relative p-3" style="pointer-events: none;"><div class="container glass rounded-pill py-2 px-4 d-flex justify-content-between align-items-center small shadow-sm" style="pointer-events: auto;"><span class="text-muted">© 2026 AxelBase RSA Key Visualizer</span> <div class="d-flex gap-3"><a href="../../privacy" class="footer-link svelte-12qhfyh">Privacy</a> <a href="../../terms" class="footer-link svelte-12qhfyh">Terms</a></div></div></footer><!----><!--]--> <!--[!--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_z3cr79 = {
+						base: new URL("../..", location).pathname.slice(0, -1),
+						assets: "/rsa-key-visualizer"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../_app/immutable/entry/start.dim94g1K.js"),
+						import("../../_app/immutable/entry/app.CYrKtT-5.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 8],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

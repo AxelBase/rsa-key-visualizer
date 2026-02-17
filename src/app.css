@@ -1,0 +1,115 @@
+/* src/app.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+  --brand-curry: #9D9101;
+  --brand-curry-hover: #b9ab01;
+  
+  /* Light Mode Variables */
+  --primary-bg: #fdfdf5;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-shadow: 0 8px 32px 0 rgba(157, 145, 1, 0.1);
+  --color-text-main: #2d2a01;
+  --color-text-muted: #6b663b;
+  --input-bg: rgba(255, 255, 255, 0.9);
+  --blob-1: #f3f0c7;
+  --blob-2: #e9e5a1;
+}
+
+[data-bs-theme="dark"] {
+  --primary-bg: #121201;
+  --glass-bg: rgba(30, 30, 5, 0.7);
+  --glass-border: rgba(157, 145, 1, 0.1);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  --color-text-main: #f5f5e6;
+  --color-text-muted: #a3a182;
+  --input-bg: rgba(20, 20, 5, 0.6);
+  --blob-1: #2a2801;
+  --blob-2: #1e1d01;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: var(--primary-bg);
+  color: var(--color-text-main);
+  transition: all 0.4s ease;
+  overflow-x: hidden;
+  padding-top: 100px;
+  padding-bottom: 80px;
+}
+
+/* Animated Background Blobs */
+body::before, body::after {
+  content: '';
+  position: fixed;
+  width: 50vw;
+  height: 50vw;
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(100px);
+  opacity: 0.5;
+  animation: floatBlob 20s infinite alternate ease-in-out;
+}
+body::before { background: var(--blob-1); top: -10%; left: -10%; }
+body::after { background: var(--blob-2); bottom: -10%; right: -10%; animation-delay: -10s; }
+
+@keyframes floatBlob {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(60px, 40px) scale(1.15); }
+}
+
+/* Glassmorphism Classes */
+.glass {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-card {
+  border-radius: 24px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.glass-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--brand-curry), #d4c402);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Bubbly Buttons */
+.btn-primary {
+  background: var(--brand-curry);
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  padding: 10px 24px;
+  transition: all 0.3s ease;
+}
+.btn-primary:hover {
+  background: var(--brand-curry-hover);
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 8px 20px rgba(157, 145, 1, 0.3);
+}
+
+/* Inputs */
+.form-control {
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--color-text-main);
+  border-radius: 15px;
+  padding: 12px;
+}
+.form-control:focus {
+  background: var(--input-bg);
+  color: var(--color-text-main);
+  border-color: var(--brand-curry);
+  box-shadow: 0 0 0 0.25rem rgba(157, 145, 1, 0.2);
+}

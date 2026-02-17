@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AxelBase – RSA Visualizer</title>
+    <link rel="icon" href="../../AxelLab-Logo.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="../../_app/immutable/entry/start.dim94g1K.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CTzewznR.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/K0OB9szY.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CIVOi_IL.js" rel="modulepreload">
+		<link href="../../_app/immutable/entry/app.CYrKtT-5.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/nCG1HF9E.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DyQK5FyD.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/qOnfFD3l.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/0.Bi0VX4Bo.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/B6RfoIzm.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/gH6hsIzK.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BHoF7HSo.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CG4HwGVZ.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/7.DXCgz7ME.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/jc0f0pW9.js" rel="modulepreload">
+		<!--led0iy--><meta name="description" content="Explore how RSA encryption transforms a message using modular exponentiation with the public key, and why small examples make the process clear and intuitive."/> <meta property="og:title" content="Encryption Demystified: Modular Exponentiation in Action | RSA Key Visualizer Blog"/> <meta property="og:description" content="Explore how RSA encryption transforms a message using modular exponentiation with the public key, and why small examples make the process clear and intuitive."/> <meta property="og:url" content="../../blog/posts/post4"/> <meta property="og:type" content="article"/> <meta name="twitter:card" content="summary_large_image"/><!----><title>Encryption Demystified: Modular Exponentiation in Action | RSA Key Visualizer Blog</title>
+		<link href="../../_app/immutable/assets/0.CfK0vd8-.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/7.6IdJlbbY.css" rel="stylesheet">
+  </head>
+  <body data-bs-theme="light">
+    <div style="display: contents"><!--[--><!--[--><!----><header class="fixed-top p-3 w-100" style="z-index: 1050;"><nav class="container glass rounded-pill px-4 py-2 d-flex justify-content-between align-items-center"><div class="d-flex align-items-center gap-2 gap-md-3"><a href="../../" class="d-flex align-items-center gap-2 logo-group text-decoration-none svelte-12qhfyh"><img src="../../AxelLab-Logo.ico" alt="Logo" class="nav-logo svelte-12qhfyh"/> <span class="fw-bold fs-5 brand-text svelte-12qhfyh">AxelBase</span></a> <div class="position-relative"><button class="bmac-button d-flex align-items-center gap-2 text-white border-0 px-3 py-2 rounded-pill shadow-sm svelte-12qhfyh" aria-label="Support options"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2,21V19H20V21H2M20,8V5H4V8H20M20,10H4V13C4,14.38 4.5,15.63 5.31,16.58L11.64,19H12.36L18.69,16.58C19.5,15.63 20,14.38 20,13V10M16,2H8V4H16V2Z"></path></svg> <span class="d-none d-sm-inline fw-semibold">Buy me a Coffee</span> <span class="d-sm-none fw-semibold">Coffee</span></button> <!--[!--><!--]--></div> <button class="theme-toggle svelte-12qhfyh" aria-label="Toggle Theme"><i class="bi bi-moon-stars-fill"></i></button></div> <ul class="nav d-none d-lg-flex align-items-center gap-2 m-0"><li><a class="nav-link-bubbly svelte-12qhfyh" href="../../">Home</a></li> <li><a class="nav-link-bubbly svelte-12qhfyh" href="../../#about">About</a></li> <li><a class="nav-link-bubbly svelte-12qhfyh" href="../../#how-to">How to use</a></li> <li><a class="nav-link-bubbly svelte-12qhfyh" href="../../#faq">FAQ</a></li> <li><a class="btn btn-primary ms-2 rounded-pill px-4" href="../../blog">Blog</a></li></ul> <button aria-label="menu" class="d-lg-none border-0 bg-transparent text-primary fs-2"><i class="bi bi-list"></i></button></nav></header> <main class="pt-5 mt-4"><!--[--><!----><div class="container fade-in post-layout svelte-led0iy"><div class="breadcrumbs svelte-led0iy"><a href="../../blog" class="svelte-led0iy">Blog</a> <span class="svelte-led0iy">/</span> <p class="svelte-led0iy">Encryption Demystified: Modular Exponentiation in Action</p></div> <article class="prose svelte-led0iy"><h1 class="svelte-led0iy">Encryption Demystified: Modular Exponentiation in Action</h1> <p class="post-meta svelte-led0iy">Published: February 16, 2026</p> <p class="svelte-led0iy">RSA encryption turns a plaintext message into ciphertext using only the public key, which anyone can know. The operation is simple in appearance yet powerful in practice: raise the message to the power of the public exponent and take the remainder when divided by the modulus. This modular exponentiation is the core of the one-way function that makes RSA secure.</p> <h2 class="svelte-led0iy">The Encryption Formula</h2> <p class="svelte-led0iy">Given a message m that is smaller than n, the ciphertext c equals m raised to e modulo n. The visualizer lets you input any small integer message along with n and e from a generated key pair. It computes the result instantly and shows the step clearly. Because everything stays small, you see that even with a large exponent like sixty-five thousand five hundred thirty-seven, the final value never exceeds n minus one.</p> <h2 class="svelte-led0iy">Why Modular Arithmetic Keeps Numbers Manageable</h2> <p class="svelte-led0iy">Without the modulo operation, raising a number to a high power would produce enormous results that are impossible to handle. Modular reduction brings the intermediate values back down at every step. The tool uses an efficient algorithm called square-and-multiply, which dramatically reduces the number of multiplications needed. Watching this process helps you appreciate why encryption remains fast even with huge exponents in real systems.</p> <h2 class="svelte-led0iy">Message Constraints and Why They Exist</h2> <p class="svelte-led0iy">The message must satisfy zero less than m less than n. If m equals or exceeds n, the result would not be reversible uniquely. The visualizer enforces this rule and provides a clear error message when violated. This small constraint teaches an important lesson: RSA encrypts numbers in the range zero to n minus one, which in practice means messages are padded or broken into blocks smaller than the modulus.</p> <h2 class="svelte-led0iy">Seeing the One-Way Nature</h2> <p class="svelte-led0iy">Anyone can take m, compute m to the power e modulo n, and get c. But reversing that without d is believed to be as hard as factoring n. Small examples let you encrypt different messages and observe that the outputs look random and unrelated to the inputs. This randomness is exactly what provides confidentiality when the private key remains secret.</p> <h2 class="svelte-led0iy">Building Confidence Through Repetition</h2> <p class="svelte-led0iy">Try encrypting several messages with the same key pair. Notice how the same message always produces the same ciphertext, a property called determinism that is useful for teaching but requires padding in real applications to prevent patterns. These experiments solidify the understanding that encryption is public and safe to perform.</p> <p class="italic-note svelte-led0iy">The following article explains how decryption reverses this process perfectly.</p></article></div><!----><!--]--></main> <footer class="relative p-3" style="pointer-events: none;"><div class="container glass rounded-pill py-2 px-4 d-flex justify-content-between align-items-center small shadow-sm" style="pointer-events: auto;"><span class="text-muted">© 2026 AxelBase RSA Key Visualizer</span> <div class="d-flex gap-3"><a href="../../privacy" class="footer-link svelte-12qhfyh">Privacy</a> <a href="../../terms" class="footer-link svelte-12qhfyh">Terms</a></div></div></footer><!----><!--]--> <!--[!--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_z3cr79 = {
+						base: new URL("../..", location).pathname.slice(0, -1),
+						assets: "/rsa-key-visualizer"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../_app/immutable/entry/start.dim94g1K.js"),
+						import("../../_app/immutable/entry/app.CYrKtT-5.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 7],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
